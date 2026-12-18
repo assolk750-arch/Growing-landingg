@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+  <defs><linearGradient id="a9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5" /><stop offset="100%" stop-color="#9333ea" /></linearGradient></defs>
+  <rect width="600" height="340" fill="url(#a9)" />
+  <rect x="235" y="70" width="130" height="94" rx="16" fill="#ffffff" fill-opacity="0.2" />
+  <path d="M270 118 l16 16 l36 -38" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="300" y="232" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="700">TaskNest</text>
+  <text x="300" y="265" text-anchor="middle" fill="#f3e8ff" font-family="sans-serif" font-size="15">Planner Web App</text>
+</svg>

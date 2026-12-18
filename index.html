@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growing Landing — Портфолио начинающего веб-разработчика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="about.js" defer></script>
+</head>
+<body>
+  <header class="header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>dev<span class="brand-dot">.</span>grow</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть меню навигации" />
+      <label for="nav-toggle" class="burger" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#services">Услуги</a>
+        <a href="#projects">Портфолио</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <button type="button" class="theme-toggle" aria-label="Переключатель темы" title="Переключить тему">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+
+      <a href="#contact" class="header-cta">Написать мне</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span>Учебный проект • Версия 0.1</span>
+        </div>
+        <p class="hero-kicker">Привет! Я <span id="developer-name">начинающий</span> — <span id="developer-position">веб-разработчик</span> 👋</p>
+        <h1>Создаю сайты, которые <span class="accent">впечатляют.</span></h1>
+        <p class="hero-description">
+          Здесь растёт моё портфолио: от первой аккуратной вёрстки до живых интерфейсов на JavaScript. Каждый блок — шаг от идеи к готовому продукту.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="button button-primary">Смотреть проекты</a>
+          <a href="#contact" class="button button-outline">Обсудить задачу</a>
+        </div>
+        <div class="hero-footnote">
+          <span class="avatar-stack" aria-hidden="true">
+            <b>А</b>
+            <b>М</b>
+            <b>Д</b>
+          </span>
+          <span>Проект развивается от лабораторной к лабораторной — шаг за шагом</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="floating-chip chip-top">⚡ Чистая вёрстка</div>
+        <div class="code-card">
+          <div class="code-header">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <span class="code-filename">portfolio.js</span>
+          </div>
+          <div class="code-lines">
+            <p><span class="violet">const</span> developer = {</p>
+            <p>&nbsp;&nbsp;role: <span class="green">"Frontend Developer"</span>,</p>
+            <p>&nbsp;&nbsp;focus: [<span class="green">"HTML"</span>, <span class="green">"CSS"</span>, <span class="green">"JS"</span>],</p>
+            <p>&nbsp;&nbsp;readyToGrow: <span class="orange">true</span></p>
+            <p>};</p>
+            <p class="code-comment">// Новые возможности добавляются поэтапно</p>
+          </div>
+        </div>
+        <div class="floating-chip chip-bottom">📱 Адаптивность</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="container ticker-inner">
+        <span>HTML5</span>
+        <span class="ticker-star">✦</span>
+        <span>CSS3</span>
+        <span class="ticker-star">✦</span>
+        <span>JAVASCRIPT</span>
+        <span class="ticker-star">✦</span>
+        <span>АДАПТИВНОСТЬ</span>
+        <span class="ticker-star">✦</span>
+        <span>ИНТЕРФЕЙСЫ</span>
+        <span class="ticker-star">✦</span>
+        <span>ПОРТФОЛИО</span>
+      </div>
+    </div>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">01 / Обо мне</p>
+            <h2>Учусь создавать <em>понятный</em> и живой веб</h2>
+          </div>
+          <p class="section-intro">
+            Делаю упор на чистую структуру, аккуратную типографику и внимание к деталям на экранах любого размера.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-panel">
+            <span class="panel-icon" aria-hidden="true">◈</span>
+            <h3>Путь в веб-разработке</h3>
+            <p>
+              Этот сайт — моя учебная площадка. Я собираю интерфейс по частям, проверяю каждую деталь и постепенно добавляю интерактивность.
+            </p>
+            <div id="skills-list" class="pill-row"></div>
+            <p class="about-next">
+              Следующий этап развития проекта — логика, данные и интерактивность в <code>js/script.js</code>.
+            </p>
+            <span class="about-link-placeholder">Подробнее о навыках — в следующих работах</span>
+          </div>
+
+          <aside class="learning-panel" aria-label="Текущий фокус обучения">
+            <p class="learning-caption">ТЕКУЩИЙ ФОКУС</p>
+            <div class="progress-label">
+              <span>Основы HTML, CSS и JS</span>
+              <span>В процессе</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <span></span>
+            </div>
+            <p>Город: <strong id="developer-city">—</strong></p>
+            <p>Статус: <strong id="developer-status">—</strong></p>
+            <p>Сначала — прочная основа и порядок в коде, затем — сложные сценарии.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">02 / Чем занимаюсь</p>
+            <h2>Направления, в которых <em>расту</em></h2>
+          </div>
+          <p class="section-intro">
+            Базовые задачи веб-разработки, которые ложатся в основу современных сайтов и приложений.
+          </p>
+        </div>
+
+        <div id="services-list" class="cards">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">◈</span>
+            <span class="card-number">01</span>
+            <h3>Лендинги</h3>
+            <p>Современные одностраничные сайты с понятной структурой и акцентом на главном предложении.</p>
+            <button type="button" class="button button-outline service-order" data-service="landing">Заказать</button>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">▦</span>
+            <span class="card-number">02</span>
+            <h3>Адаптивная вёрстка</h3>
+            <p>Аккуратные интерфейсы, которые одинаково удобно смотрятся на смартфоне, планшете и ноутбуке.</p>
+            <button type="button" class="button button-outline service-order" data-service="layout">Заказать</button>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">⌘</span>
+            <span class="card-number">03</span>
+            <h3>Интерактивность</h3>
+            <p>Кнопки, формы и динамические элементы — скоро на JavaScript.</p>
+            <button type="button" class="button button-outline service-order" data-service="interactive">Заказать</button>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">03 / Портфолио</p>
+            <h2>Мои <em>проекты</em></h2>
+          </div>
+          <p class="section-intro">
+            Интерактивная витрина работ: фильтрация по категориям и технологиям, сортировка и постепенная загрузка карточек.
+          </p>
+        </div>
+
+        <div class="portfolio-toolbar">
+          <div class="categories" role="group" aria-label="Категории проектов">
+            <button type="button" class="category active" data-category="all">Все</button>
+            <button type="button" class="category" data-category="landing">Landing</button>
+            <button type="button" class="category" data-category="shop">Shop</button>
+            <button type="button" class="category" data-category="app">App</button>
+          </div>
+
+          <div class="project-search">
+            <label for="project-search">Поиск проектов</label>
+            <div class="search-control">
+              <input type="search" id="project-search" placeholder="Название, описание или технология..." />
+              <button type="button" id="clear-search" class="button button-outline">Очистить</button>
+            </div>
+          </div>
+
+          <div class="portfolio-selects">
+            <label class="select-group" for="tech">
+              <span>Технология:</span>
+              <select id="tech">
+                <option value="all">Все технологии</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="React">React</option>
+              </select>
+            </label>
+
+            <label class="select-group" for="sort">
+              <span>Сортировка:</span>
+              <select id="sort">
+                <option value="default">По умолчанию</option>
+                <option value="name-asc">Название (A–Z / А–Я)</option>
+                <option value="name-desc">Название (Z–A / Я–А)</option>
+                <option value="rating-desc">Рейтинг (по убыванию)</option>
+                <option value="year-desc">Год (сначала новые)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="results-count" id="count">Найдено: 12 из 12 • Показано: 4</p>
+        <div id="projects-list" class="projects-grid"></div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <span class="empty-icon" aria-hidden="true">🔍</span>
+          <h3>Проекты не найдены</h3>
+          <p>По выбранной категории и технологии совпадений нет. Попробуйте изменить фильтры или выбрать «Все».</p>
+        </div>
+
+        <div class="projects-footer">
+          <button type="button" id="show-more" class="button button-primary">Показать ещё</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="statistics" class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">04 / Статистика</p>
+            <h2>Мой путь в <em>цифрах</em></h2>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><strong id="stat-projects">—</strong><span>Проектов</span></div>
+          <div class="stat-card"><strong id="stat-experience">—</strong><span>Месяцев обучения</span></div>
+          <div class="stat-card"><strong id="stat-skills">—</strong><span>Навыков</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">05 / FAQ</p>
+            <h2>Частые <em>вопросы</em></h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Почему некоторые элементы сейчас не интерактивны?</span>
+              <span class="faq-icon">−</span>
+            </button>
+            <div class="faq-answer">
+              <p>Этот сайт создаётся поэтапно в рамках учебного курса: сначала проектируется структура и визуальный стиль, а интерактивная логика на JavaScript подключается в следующих лабораторных работах.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Адаптирован ли сайт под мобильные устройства?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Да, сетка и навигация перестраиваются под ширину экрана с помощью CSS Grid, Flexbox и медиазапросов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">06 / Отзывы</p>
+            <h2>Что говорят о <em>работе</em></h2>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <blockquote id="review-quote">«Аккуратная вёрстка, внимательное отношение к деталям и понятная коммуникация на каждом этапе.»</blockquote>
+          <div class="review-person">
+            <span class="review-avatar" id="review-avatar" aria-hidden="true">АК</span>
+            <div>
+              <strong id="review-author">Алексей Ковалёв</strong>
+              <span id="review-role">Учебный ревьюер</span>
+            </div>
+          </div>
+          <div class="review-controls">
+            <button type="button" id="prev-review" aria-label="Предыдущий отзыв" disabled>←</button>
+            <span id="review-counter">1 / 3</span>
+            <button type="button" id="next-review" aria-label="Следующий отзыв" disabled>→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section greeting-section">
+      <div class="container">
+        <div class="greeting-card">
+          <div class="greeting-content">
+            <p class="section-label">07 / Приветствие</p>
+            <h2 id="greeting-title">Добро пожаловать в портфолио!</h2>
+            <p id="greeting-text">Введите имя, чтобы увидеть персональное приветствие.</p>
+          </div>
+          <div class="greeting-input">
+            <label for="visitor-name">Ваше имя</label>
+            <div>
+              <input type="text" id="visitor-name" placeholder="Например: Амина" />
+              <button type="button" id="save-name-btn" class="button button-primary">Сохранить</button>
+            </div>
+            <span id="greeting-status" class="greeting-status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="section-label">08 / Контакты</p>
+          <h2>Давайте создадим <em>что-то классное</em></h2>
+          <p>
+            Открыта к учебным задачам, стажировкам и первым проектам. Напишите — обсудим идею и сроки.
+          </p>
+          <a href="mailto:hello@example.com" class="contact-email" id="developer-email">hello@example.com ↗️</a>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <label for="contact-name">Ваше имя</label>
+          <input type="text" id="contact-name" name="name" placeholder="Как вас зовут?" required />
+          <span class="field-error" id="error-name" aria-live="polite"></span>
+
+          <label for="contact-email">Электронная почта</label>
+          <input type="email" id="contact-email" name="email" placeholder="name@example.com" required />
+          <span class="field-error" id="error-email" aria-live="polite"></span>
+
+          <label for="contact-phone">Телефон</label>
+          <input type="tel" id="contact-phone" name="phone" placeholder="+996 (700) 123-456" required />
+          <span class="field-error" id="error-phone" aria-live="polite"></span>
+
+          <label for="contact-service">Услуга</label>
+          <select id="contact-service" name="service" required>
+            <option value="">Выберите услугу</option>
+            <option value="landing">Создание лендинга</option>
+            <option value="layout">Адаптивная вёрстка</option>
+            <option value="interactive">JavaScript и интерактивность</option>
+          </select>
+          <span class="field-error" id="error-service" aria-live="polite"></span>
+
+          <label for="contact-message">Сообщение</label>
+          <textarea id="contact-message" name="message" rows="4" maxlength="500" placeholder="Расскажите коротко о задаче..." required></textarea>
+          <div class="message-meta">
+            <span class="field-error" id="error-message" aria-live="polite"></span>
+            <span id="message-counter">0/500</span>
+          </div>
+
+          <label class="agreement-label" for="contact-agreement">
+            <input type="checkbox" id="contact-agreement" name="agreement" required />
+            <span>Согласен(на) на обработку данных</span>
+          </label>
+          <span class="field-error" id="error-agreement" aria-live="polite"></span>
+
+          <button type="submit" class="button button-primary">Отправить сообщение</button>
+          <p class="form-note" id="form-note" role="status">Все поля проверяются на этой странице. Реальная отправка на сервер не выполняется.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>dev<span class="brand-dot">.</span>grow</span>
+      </a>
+      <p>© <span id="year">2026</span> dev.grow. Учебный проект по веб-разработке.</p>
+      <a href="#top" class="back-to-top">Наверх ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
