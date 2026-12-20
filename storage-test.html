@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЛР №14 — Тест LocalStorage (Задание 02)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; line-height: 1.5; }
+    h1 { font-size: 24px; }
+    .warn { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px 14px; }
+    button { padding: 8px 14px; margin: 4px 4px 4px 0; border-radius: 8px; border: 1px solid #94a3b8; background: #f8fafc; cursor: pointer; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 10px; min-height: 120px; overflow-x: auto; white-space: pre-wrap; }
+    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Тест методов LocalStorage</h1>
+
+  <p class="warn">
+    Эта страница нужна только для проверки методов. Откройте её на <strong>отдельном origin</strong>
+    (например, <code>python -m http.server 8001</code> и адрес <code>http://localhost:8001/storage-test.html</code>,
+    а сайт — на другом порту), чтобы <code>clear()</code> не удалил рабочие настройки сайта.
+    Если на этом origin найдены ключи сайта (<code>theme</code>, <code>filters</code>, <code>favorites</code>, <code>draft</code>),
+    кнопка <code>clear()</code> откажется работать.
+  </p>
+
+  <p>
+    <button type="button" id="btn-all">Запустить все проверки</button>
+    <button type="button" id="btn-read">Прочитать значение после перезагрузки</button>
+    <button type="button" id="btn-clear">clear() (с защитой)</button>
+  </p>
+
+  <pre id="log" aria-live="polite"></pre>
+
+  <script>
+    const logEl = document.getElementById("log");
+    const SITE_KEYS = ["theme", "filters", "favorites", "draft"];
+
+    function log(...parts) {
+      const line = parts.map((p) => (typeof p === "object" ? JSON.stringify(p) : String(p))).join(" ");
+      logEl.textContent += line + "\n";
+      console.log(...parts);
+    }
+
+    function hasSiteKeys() {
+      return SITE_KEYS.some((key) => localStorage.getItem(key) !== null);
+    }
+
+    function dump(title) {
+      const rows = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        rows.push(`${key} = ${localStorage.getItem(key)}`);
+      }
+      log(`[${title}] length: ${localStorage.length}`, rows.length ? "| " + rows.join(" | ") : "(пусто)");
+    }
+
+    function safeClear() {
+      if (hasSiteKeys()) {
+        log("clear() ОТМЕНЁН: на этом origin есть рабочие ключи сайта. Откройте тест на другом порту.");
+        return false;
+      }
+      localStorage.clear();
+      return true;
+    }
+
+    document.getElementById("btn-all").addEventListener("click", () => {
+      logEl.textContent = "";
+      dump("до операций");
+
+      // setItem
+      localStorage.setItem("demo", "42");
+      localStorage.setItem("test-theme", "dark");
+      dump("после setItem");
+
+      // getItem
+      log('getItem("demo") =', localStorage.getItem("demo"));
+      log('getItem("missing") =', localStorage.getItem("missing"), "(отсутствующий ключ возвращает null)");
+
+      // key / length
+      log("key(0) =", localStorage.key(0));
+      log("key(99) =", localStorage.key(99), "(нет такого индекса — null)");
+      log("length =", localStorage.length);
+
+      // removeItem
+      localStorage.removeItem("demo");
+      log('после removeItem("demo"): getItem =', localStorage.getItem("demo"));
+      dump("после removeItem");
+
+      // clear
+      if (safeClear()) {
+        dump("после clear()");
+        localStorage.setItem("demo", "42"); // оставляем значение для проверки после F5
+        log('Записано demo = "42". Нажмите F5 и «Прочитать значение после перезагрузки».');
+      }
+    });
+
+    document.getElementById("btn-read").addEventListener("click", () => {
+      log('После перезагрузки: getItem("demo") =', localStorage.getItem("demo"));
+      dump("текущее состояние");
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      if (safeClear()) dump("после clear()");
+    });
+  </script>
+</body>
+</html>

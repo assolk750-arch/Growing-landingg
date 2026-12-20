@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growing Landing — Портфолио начинающего веб-разработчика</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -33,7 +34,7 @@
         <a href="#contact">Контакты</a>
       </nav>
 
-      <button type="button" class="theme-toggle" aria-label="Переключатель темы" title="Переключить тему">
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Переключатель темы" title="Переключить тему">
         <span class="theme-icon" aria-hidden="true">◐</span>
       </button>
 
@@ -205,6 +206,7 @@
             <button type="button" class="category" data-category="landing">Landing</button>
             <button type="button" class="category" data-category="shop">Shop</button>
             <button type="button" class="category" data-category="app">App</button>
+            <button type="button" id="favorites-filter" class="favorites-toggle" aria-pressed="false">♥ Избранное (<span id="favorites-count">0</span>)</button>
           </div>
 
           <div class="project-search">
@@ -246,7 +248,7 @@
         <div id="empty-state" class="empty-state hidden">
           <span class="empty-icon" aria-hidden="true">🔍</span>
           <h3>Проекты не найдены</h3>
-          <p>По выбранной категории и технологии совпадений нет. Попробуйте изменить фильтры или выбрать «Все».</p>
+          <p id="empty-state-text">По выбранным условиям совпадений нет. Попробуйте изменить поиск, фильтры или выбрать «Все».</p>
         </div>
 
         <div class="projects-footer">
@@ -310,7 +312,7 @@
             <h2>Что говорят о <em>работе</em></h2>
           </div>
         </div>
-        <div class="review-card">
+        <div class="review-card" id="reviews-slider">
           <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
           <blockquote id="review-quote">«Аккуратная вёрстка, внимательное отношение к деталям и понятная коммуникация на каждом этапе.»</blockquote>
           <div class="review-person">
@@ -321,9 +323,9 @@
             </div>
           </div>
           <div class="review-controls">
-            <button type="button" id="prev-review" aria-label="Предыдущий отзыв" disabled>←</button>
+            <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
             <span id="review-counter">1 / 3</span>
-            <button type="button" id="next-review" aria-label="Следующий отзыв" disabled>→</button>
+            <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
           </div>
         </div>
       </div>
@@ -395,7 +397,10 @@
           </label>
           <span class="field-error" id="error-agreement" aria-live="polite"></span>
 
-          <button type="submit" class="button button-primary">Отправить сообщение</button>
+          <button type="submit" id="send-btn" class="button button-primary">Отправить сообщение</button>
+          <div id="form-status" class="form-status" role="status" hidden>
+            <span class="spinner" aria-hidden="true" hidden></span><span id="status-text"></span>
+          </div>
           <p class="form-note" id="form-note" role="status">Все поля проверяются на этой странице. Реальная отправка на сервер не выполняется.</p>
         </form>
       </div>
@@ -409,6 +414,7 @@
         <span>dev<span class="brand-dot">.</span>grow</span>
       </a>
       <p>© <span id="year">2026</span> dev.grow. Учебный проект по веб-разработке.</p>
+      <p class="visits">Загрузок страницы в этой вкладке: <strong id="visits-count">—</strong></p>
       <a href="#top" class="back-to-top">Наверх ↑</a>
     </div>
   </footer>
